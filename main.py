@@ -17,6 +17,8 @@ def main() -> None:
         raise ValueError("line must be a single line")
     if len(LINE) > MAX_CHARS:
         raise ValueError(f"line is {len(LINE)} characters; limit is {MAX_CHARS}")
+    if "http" in LINE.lower():
+        raise ValueError("line must not contain a link")
     if LINE != LINE.strip():
         raise ValueError("line must not have surrounding whitespace")
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
